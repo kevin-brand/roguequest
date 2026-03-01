@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\deps\FNA\FNA.Core.csproj" />
+    <ProjectReference Include="..\RogueQuest.Graphics\RogueQuest.Graphics.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -12,14 +13,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Condition="$([MSBuild]::IsOSPlatform('Windows'))" 
-          Include="..\..\lib\win-x64\**\*.*">
+    <None Condition="$([MSBuild]::IsOSPlatform('Windows'))" Include="..\..\lib\win-x64\**\*.*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Link>%(RecursiveDir)%(FileName)%(Extension)</Link>
     </None>
 
-    <None Condition="$([MSBuild]::IsOSPlatform('Linux'))" 
-          Include="..\..\lib\linux-x64\**\*.*">
+    <None Condition="$([MSBuild]::IsOSPlatform('Linux'))" Include="..\..\lib\linux-x64\**\*.*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Link>%(RecursiveDir)%(FileName)%(Extension)</Link>
     </None>

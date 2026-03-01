@@ -3,7 +3,9 @@
   <Folder Name="/deps/FNA/">
     <Project Path="deps/FNA/FNA.Core.csproj" />
   </Folder>
-  <Folder Name="/src/" />
+  <Folder Name="/src/">
+    <Project Path="src/RogueQuest.Graphics/RogueQuest.Graphics.csproj" />
+  </Folder>
   <Folder Name="/src/RogueQuest.App/">
     <Project Path="src/RogueQuest.App/RogueQuest.App.csproj" />
   </Folder>
