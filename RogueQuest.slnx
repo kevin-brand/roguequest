@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/deps/" />
+  <Folder Name="/deps/FNA/">
+    <Project Path="deps/FNA/FNA.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/RogueQuest.App/">
+    <Project Path="src/RogueQuest.App/RogueQuest.App.csproj" />
+  </Folder>
+</Solution>
