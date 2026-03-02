@@ -10,37 +10,37 @@ namespace RogueQuest.Engine.Graphics.Sprites;
 
 public class SpriteAtlas
 {
-    private Dictionary<string, Sprite> _regions;
+    private Dictionary<string, Sprite> _sprites;
 
     public Texture2D Texture { get; set; }
 
-    public SpriteAtlas() => _regions = [];
+    public SpriteAtlas() => _sprites = [];
 
     public SpriteAtlas(Texture2D texture)
     {
         Texture = texture;
-        _regions = [];
+        _sprites = [];
     }
 
-    public void AddRegion(string name, Rectangle textureSourceRect)
+    public void AddSprite(string name, Rectangle textureSourceRect)
     {
         Sprite region = new(Texture, textureSourceRect);
-        _regions.Add(name, region);
+        _sprites.Add(name, region);
     }
 
-    public Sprite GetRegion(string name)
+    public Sprite GetSprite(string name)
     {
-        return _regions[name];
+        return _sprites[name];
     }
 
-    public bool RemoveRegion(string name)
+    public bool RemoveSprite(string name)
     {
-        return _regions.Remove(name);
+        return _sprites.Remove(name);
     }
 
     public void Clear()
     {
-        _regions.Clear();
+        _sprites.Clear();
     }
 
     public static SpriteAtlas FromFile(ContentManager content, string fileName)
@@ -57,21 +57,21 @@ public class SpriteAtlas
         string texturePath = root.Element("Texture").Value;
         atlas.Texture = content.Load<Texture2D>(texturePath);
 
-        var regions = root.Element("Regions")?.Elements("Region");
+        var sprites = root.Element("Regions")?.Elements("Region");
 
-        if (regions != null)
+        if (sprites != null)
         {
-            foreach (var region in regions)
+            foreach (var sprite in sprites)
             {
-                string name = region.Attribute("name")?.Value;
-                int x = int.Parse(region.Attribute("x")?.Value ?? "0");
-                int y = int.Parse(region.Attribute("y")?.Value ?? "0");
-                int width = int.Parse(region.Attribute("width")?.Value ?? "0");
-                int height = int.Parse(region.Attribute("height")?.Value ?? "0");
+                string? name = sprite.Attribute("name")?.Value;
+                int x = int.Parse(sprite.Attribute("x")?.Value ?? "0");
+                int y = int.Parse(sprite.Attribute("y")?.Value ?? "0");
+                int width = int.Parse(sprite.Attribute("width")?.Value ?? "0");
+                int height = int.Parse(sprite.Attribute("height")?.Value ?? "0");
 
                 if (!string.IsNullOrEmpty(name))
                 {
-                    atlas.AddRegion(name, new Rectangle(x, y, width, height));
+                    atlas.AddSprite(name, new Rectangle(x, y, width, height));
                 }
             }
         }

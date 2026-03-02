@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using RogueQuest.Engine.Graphics.Animations;
 using RogueQuest.Engine.Graphics.Rendering;
 using RogueQuest.Engine.Graphics.Sprites;
 
@@ -10,7 +12,6 @@ public class FNAGame : Game
 {
     private GraphicsDeviceManager _graphicsDeviceManager;
     private SpriteBatch _spriteBatch;
-    private Sprite _heroSprite;
     private SpriteInstance _heroSpriteInstance;
 
     private PixelCanvas _pixelCanvas;
@@ -58,9 +59,27 @@ public class FNAGame : Game
     {
         Texture2D atlasTexture = Content.Load<Texture2D>("heroes");
         SpriteAtlas atlas = new(atlasTexture);
-        atlas.AddRegion("hero_1", new Rectangle(0, 0, 16, 16));
-        _heroSprite = atlas.GetRegion("hero_1");
-        _heroSpriteInstance = new(_heroSprite);
+        atlas.AddSprite("hero_1", new Rectangle(0, 0, 16, 16));
+        atlas.AddSprite("hero_2", new Rectangle(16, 0, 16, 16));
+        atlas.AddSprite("hero_3", new Rectangle(32, 0, 16, 16));
+
+        var walkFrames = new[]
+        {
+            atlas.GetSprite("hero_1"),
+            atlas.GetSprite("hero_2"),
+            atlas.GetSprite("hero_3"),
+        };
+
+        var walkAnimation = SpriteAnimation.FromFPS(walkFrames, 6f);
+
+        var animationSet = new AnimationSet(
+            new Dictionary<string, SpriteAnimation> { ["walk"] = walkAnimation }
+        );
+
+        var animator = new SpriteAnimator(animationSet);
+        animator.Play("walk");
+
+        _heroSpriteInstance = new(animator.CurrentSprite) { Animator = animator };
     }
 
     protected override void UnloadContent()
@@ -71,7 +90,10 @@ public class FNAGame : Game
 
     protected override void Update(GameTime gameTime)
     {
-        // Run game logic in here. Do NOT render anything here!
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        _heroSpriteInstance.Update(dt);
+
         base.Update(gameTime);
     }
 
