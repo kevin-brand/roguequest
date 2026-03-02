@@ -2,7 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\deps\FNA\FNA.Core.csproj" />
-    <ProjectReference Include="..\RogueQuest.Graphics\RogueQuest.Graphics.csproj" />
+    <ProjectReference Include="..\RogueQuest.Engine\RogueQuest.Engine.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
