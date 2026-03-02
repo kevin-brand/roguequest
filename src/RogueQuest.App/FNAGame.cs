@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using RogueQuest.Engine.Graphics.Rendering;
 using RogueQuest.Engine.Graphics.Sprites;
 
 namespace RogueQuest.App;
@@ -10,7 +11,7 @@ public class FNAGame : Game
     private SpriteBatch _spriteBatch;
     private Sprite _hero;
 
-    private RenderTarget2D _nativeRenderTarget;
+    private PixelCanvas _pixelCanvas;
     private readonly int _nativeWidth = 320;
     private readonly int _nativeHeight = 180;
 
@@ -30,15 +31,14 @@ public class FNAGame : Game
 
         _graphicsDeviceManager.ApplyChanges();
 
-        _nativeRenderTarget = new(GraphicsDevice, _nativeWidth, _nativeHeight);
+        _spriteBatch = new SpriteBatch(GraphicsDevice);
+        _pixelCanvas = new(GraphicsDevice, _spriteBatch, _nativeWidth, _nativeHeight);
 
         base.Initialize();
     }
 
     protected override void LoadContent()
     {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
-
         Texture2D atlasTexture = Content.Load<Texture2D>("heroes");
         SpriteAtlas atlas = new(atlasTexture);
         atlas.AddRegion("hero_1", new Rectangle(0, 0, 16, 16));
@@ -59,16 +59,9 @@ public class FNAGame : Game
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.SetRenderTarget(_nativeRenderTarget);
-        GraphicsDevice.Clear(Color.CornflowerBlue);
-        _spriteBatch.Begin(
-            SpriteSortMode.Deferred,
-            BlendState.AlphaBlend,
-            SamplerState.PointClamp,
-            null,
-            null
-        );
+        _pixelCanvas.Begin(Color.Black);
 
+        _spriteBatch.Begin(SamplerState.PointClamp);
         _hero.Draw(
             _spriteBatch,
             Vector2.Zero,
@@ -81,21 +74,8 @@ public class FNAGame : Game
         );
         _spriteBatch.End();
 
-        GraphicsDevice.SetRenderTarget(null);
-        GraphicsDevice.Clear(Color.Black);
-
-        _spriteBatch.Begin(
-            SpriteSortMode.Deferred,
-            BlendState.Opaque,
-            SamplerState.PointClamp,
-            null,
-            null
-        );
-
-        _spriteBatch.Draw(_nativeRenderTarget, GraphicsDevice.Viewport.Bounds, Color.White);
-
-        _spriteBatch.End();
-
+        _pixelCanvas.End();
+        _pixelCanvas.Present();
         base.Draw(gameTime);
     }
 }
