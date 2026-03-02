@@ -32,8 +32,10 @@ public class FNAGame : Game
         _graphicsDeviceManager.ApplyChanges();
 
         _spriteBatch = new SpriteBatch(GraphicsDevice);
-        _pixelCanvas = new(GraphicsDevice, _spriteBatch, _nativeWidth, _nativeHeight);
-
+        _pixelCanvas = new(GraphicsDevice, _spriteBatch, _nativeWidth, _nativeHeight)
+        {
+            LetterboxColor = Color.CornflowerBlue,
+        };
         base.Initialize();
     }
 
@@ -59,7 +61,7 @@ public class FNAGame : Game
 
     protected override void Draw(GameTime gameTime)
     {
-        _pixelCanvas.Begin(Color.Black);
+        _pixelCanvas.Begin();
 
         _spriteBatch.Begin(SamplerState.PointClamp);
         _hero.Draw(

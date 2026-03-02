@@ -15,6 +15,9 @@ public sealed class PixelCanvas
     public int VirtualWidth { get; }
     public int VirtualHeight { get; }
 
+    public Color CanvasClearColor { get; set; } = Color.Black;
+    public Color LetterboxColor { get; set; } = Color.Black;
+
     public PixelCanvas(
         GraphicsDevice graphicsDevice,
         SpriteBatch spriteBatch,
@@ -45,10 +48,10 @@ public sealed class PixelCanvas
         );
     }
 
-    public void Begin(Color clearColor)
+    public void Begin()
     {
         _graphicsDevice.SetRenderTarget(_renderTarget);
-        _graphicsDevice.Clear(clearColor);
+        _graphicsDevice.Clear(CanvasClearColor);
     }
 
     public void End()
@@ -58,6 +61,7 @@ public sealed class PixelCanvas
 
     public void Present()
     {
+        _graphicsDevice.Clear(LetterboxColor);
         _spriteBatch.Begin(SamplerState.PointClamp, BlendState.AlphaBlend);
         _spriteBatch.Draw(_renderTarget, _destinationRect, Color.White);
         _spriteBatch.End();
