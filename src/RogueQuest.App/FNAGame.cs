@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using RogueQuest.Engine.Graphics.Rendering;
 using RogueQuest.Engine.Graphics.Sprites;
@@ -31,12 +32,21 @@ public class FNAGame : Game
 
         _graphicsDeviceManager.ApplyChanges();
 
+        Window.AllowUserResizing = true;
+        Window.ClientSizeChanged += OnWindowSizeChanged;
+
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _pixelCanvas = new(GraphicsDevice, _spriteBatch, _nativeWidth, _nativeHeight)
         {
             LetterboxColor = Color.CornflowerBlue,
         };
         base.Initialize();
+    }
+
+    private void OnWindowSizeChanged(object? sender, EventArgs e)
+    {
+        _graphicsDeviceManager.ApplyChanges();
+        _pixelCanvas.RecalculateDestination();
     }
 
     protected override void LoadContent()

@@ -67,7 +67,7 @@ public sealed class PixelCanvas
         _spriteBatch.End();
     }
 
-    private void RecalculateDestination()
+    public void RecalculateDestination()
     {
         var backBuffer = _graphicsDevice.PresentationParameters;
 
