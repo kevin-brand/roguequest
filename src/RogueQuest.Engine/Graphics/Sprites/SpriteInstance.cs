@@ -3,32 +3,17 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace RogueQuest.Engine.Graphics.Sprites;
 
-public class SpriteInstance
+public class SpriteInstance(Sprite sprite)
 {
-    public Sprite Region { get; set; }
+    public Sprite Sprite { get; set; } = sprite;
+
     public Color Color { get; set; } = Color.White;
-    public Vector2 Scale { get; set; } = Vector2.One;
-    public float Rotation { get; set; } = 0.0f;
     public Vector2 Origin { get; set; } = Vector2.Zero;
     public SpriteEffects Effects { get; set; } = SpriteEffects.None;
     public float LayerDepth { get; set; } = 0.0f;
-    public float Width => Region.Width * Scale.X;
-    public float Height => Region.Height * Scale.Y;
-
-    public SpriteInstance() { }
-
-    public SpriteInstance(Sprite region)
-    {
-        Region = region;
-    }
 
     public void CenterOrigin()
     {
-        Origin = new Vector2(Region.Width, Region.Height) * 0.5f;
-    }
-
-    public void Draw(SpriteBatch spriteBatch, Vector2 position)
-    {
-        Region.Draw(spriteBatch, position, Color, Rotation, Origin, Scale, Effects, LayerDepth);
+        Origin = new Vector2(Sprite.Width, Sprite.Height) * 0.5f;
     }
 }

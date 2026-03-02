@@ -10,11 +10,14 @@ public class FNAGame : Game
 {
     private GraphicsDeviceManager _graphicsDeviceManager;
     private SpriteBatch _spriteBatch;
-    private Sprite _hero;
+    private Sprite _heroSprite;
+    private SpriteInstance _heroSpriteInstance;
 
     private PixelCanvas _pixelCanvas;
     private readonly int _nativeWidth = 320;
     private readonly int _nativeHeight = 180;
+
+    private PixelRenderer _renderer;
 
     public FNAGame()
     {
@@ -40,6 +43,8 @@ public class FNAGame : Game
         {
             LetterboxColor = Color.CornflowerBlue,
         };
+
+        _renderer = new(_spriteBatch);
         base.Initialize();
     }
 
@@ -54,7 +59,8 @@ public class FNAGame : Game
         Texture2D atlasTexture = Content.Load<Texture2D>("heroes");
         SpriteAtlas atlas = new(atlasTexture);
         atlas.AddRegion("hero_1", new Rectangle(0, 0, 16, 16));
-        _hero = atlas.GetRegion("hero_1");
+        _heroSprite = atlas.GetRegion("hero_1");
+        _heroSpriteInstance = new(_heroSprite);
     }
 
     protected override void UnloadContent()
@@ -73,20 +79,12 @@ public class FNAGame : Game
     {
         _pixelCanvas.Begin();
 
-        _spriteBatch.Begin(SamplerState.PointClamp);
-        _hero.Draw(
-            _spriteBatch,
-            Vector2.Zero,
-            Color.White,
-            0f,
-            Vector2.One,
-            Vector2.One,
-            SpriteEffects.None,
-            0.0f
-        );
-        _spriteBatch.End();
+        _renderer.Begin();
+        _renderer.Draw(_heroSpriteInstance, new Vector2(0, 0));
+        _renderer.End();
 
         _pixelCanvas.End();
+
         _pixelCanvas.Present();
         base.Draw(gameTime);
     }
