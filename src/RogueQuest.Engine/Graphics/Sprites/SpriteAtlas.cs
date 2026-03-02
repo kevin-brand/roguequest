@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Xml;
 using System.Xml.Linq;
@@ -8,19 +9,11 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace RogueQuest.Engine.Graphics.Sprites;
 
-public class SpriteAtlas
+public class SpriteAtlas(Texture2D texture)
 {
-    private Dictionary<string, Sprite> _sprites;
+    private Dictionary<string, Sprite> _sprites = [];
 
-    public Texture2D Texture { get; set; }
-
-    public SpriteAtlas() => _sprites = [];
-
-    public SpriteAtlas(Texture2D texture)
-    {
-        Texture = texture;
-        _sprites = [];
-    }
+    public Texture2D Texture { get; set; } = texture;
 
     public void AddSprite(string name, Rectangle textureSourceRect)
     {
@@ -45,19 +38,20 @@ public class SpriteAtlas
 
     public static SpriteAtlas FromFile(ContentManager content, string fileName)
     {
-        SpriteAtlas atlas = new();
-
         string filePath = Path.Combine(content.RootDirectory, fileName);
 
         using Stream stream = TitleContainer.OpenStream(filePath);
         using XmlReader reader = XmlReader.Create(stream);
         XDocument doc = XDocument.Load(reader);
-        XElement root = doc.Root;
+        XElement? root = doc.Root;
 
-        string texturePath = root.Element("Texture").Value;
-        atlas.Texture = content.Load<Texture2D>(texturePath);
+        string? texturePath = root?.Element("Texture")?.Value;
 
-        var sprites = root.Element("Regions")?.Elements("Region");
+        Debug.Assert(texturePath != null, $"{texturePath} did not point at a valid texture!");
+
+        var texture = content.Load<Texture2D>(texturePath);
+        var atlas = new SpriteAtlas(texture);
+        var sprites = root?.Element("Regions")?.Elements("Region");
 
         if (sprites != null)
         {

@@ -9,7 +9,7 @@ public sealed class PixelCanvas
     private readonly GraphicsDevice _graphicsDevice;
     private readonly SpriteBatch _spriteBatch;
 
-    private RenderTarget2D _renderTarget;
+    private readonly RenderTarget2D _renderTarget;
     private Rectangle _destinationRect;
 
     public int VirtualWidth { get; }
@@ -30,13 +30,13 @@ public sealed class PixelCanvas
         VirtualWidth = virtualWidth;
         VirtualHeight = virtualHeight;
 
-        CreateRenderTarget();
+        _renderTarget = CreateRenderTarget();
         RecalculateDestination();
     }
 
-    private void CreateRenderTarget()
+    private RenderTarget2D CreateRenderTarget()
     {
-        _renderTarget = new RenderTarget2D(
+        return new RenderTarget2D(
             _graphicsDevice,
             VirtualWidth,
             VirtualHeight,
